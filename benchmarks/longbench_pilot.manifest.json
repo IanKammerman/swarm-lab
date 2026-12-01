@@ -1,0 +1,86 @@
+{
+  "benchmark": "longbench",
+  "study_split": "pilot",
+  "options": {
+    "download": false,
+    "benchmarks": [
+      "longbench",
+      "musique",
+      "livebench"
+    ],
+    "count": 30,
+    "seed": 42,
+    "chunk_words": 1500,
+    "max_input_bytes": 100000,
+    "ruler_lengths": [
+      4096,
+      16384,
+      32768
+    ],
+    "livebench_release": "2024-11-25"
+  },
+  "source_revisions": {
+    "longbench": {
+      "repo": "THUDM/LongBench",
+      "commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e"
+    },
+    "musique": {
+      "repo": "StonyBrookNLP/musique",
+      "commit": "922ac98f19a201998dbdae6d7f2887a5258dbdeb"
+    },
+    "ruler": {
+      "repo": "NVIDIA/RULER",
+      "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+    },
+    "livebench": {
+      "repo": "LiveBench/LiveBench",
+      "commit": "1d1006a0d10ece52c2e706f8a208a659b5bbb96f"
+    }
+  },
+  "raw_sha256": {
+    "musique-ans-dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "livebench-reasoning.parquet": "4204bb94c812690ef8ba5f4c1f10b5b1082ca0b7bc532166834f798aa56e2a3c",
+    "longbench-v2.json": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2"
+  },
+  "question_sha256": "31c0029cd81e2b9060f8bbd3213d9f5bce5126deba36f57759d9cc25bfda92f3",
+  "ids": [
+    "longbench_v2-66ece358821e116aacb1dc08",
+    "longbench_v2-66ed2c87821e116aacb1f149",
+    "longbench_v2-6719bce5bb02136c067d4447",
+    "longbench_v2-66ec21e6821e116aacb1b2d2",
+    "longbench_v2-66ebce825a08c7b9b35dfc75",
+    "longbench_v2-66f2aac2821e116aacb2a9de",
+    "longbench_v2-6719b9f1bb02136c067d4389",
+    "longbench_v2-66fbab85bb02136c067c81dc",
+    "longbench_v2-66ec3d1d821e116aacb1c622",
+    "longbench_v2-66ec3a46821e116aacb1c49f",
+    "longbench_v2-6713066fbb02136c067d3214",
+    "longbench_v2-66f96115bb02136c067c541c",
+    "longbench_v2-66f39aa7821e116aacb2da76",
+    "longbench_v2-66f9625fbb02136c067c5456",
+    "longbench_v2-6719bc01bb02136c067d43fa",
+    "longbench_v2-66ee490e821e116aacb2149c",
+    "longbench_v2-66ebd3075a08c7b9b35e02bd",
+    "longbench_v2-671b1335bb02136c067d4e88",
+    "longbench_v2-66f3abe6821e116aacb2e1d2",
+    "longbench_v2-66ec2e2a821e116aacb1bb9f",
+    "longbench_v2-671b13f5bb02136c067d4ee3",
+    "longbench_v2-66f41e45821e116aacb30ec3",
+    "longbench_v2-66f3918f821e116aacb2d8b7",
+    "longbench_v2-671b1480bb02136c067d4f14",
+    "longbench_v2-66fb5f73bb02136c067c7ae7",
+    "longbench_v2-66ec41d3821e116aacb1c874",
+    "longbench_v2-671b08c8bb02136c067d4e19",
+    "longbench_v2-6701cda0bb02136c067cb6eb",
+    "longbench_v2-66f55d66821e116aacb33734",
+    "longbench_v2-66f6bcf3bb02136c067c2703"
+  ],
+  "families": {
+    "longbench_v2/Long In-context Learning": 4,
+    "longbench_v2/Long Structured Data Understanding": 1,
+    "longbench_v2/Long-dialogue History Understanding": 8,
+    "longbench_v2/Multi-Document QA": 9,
+    "longbench_v2/Single-Document QA": 8
+  },
+  "protocol": "Swarm Lab adaptation; not an official leaderboard submission"
+}

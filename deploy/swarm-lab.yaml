@@ -1,0 +1,90 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Swarm Lab Streamlit UI on one EC2 instance, reachable only from AllowedCidr. Code is pushed by deploy/push.sh.
+
+Parameters:
+  AllowedCidr:
+    Type: String
+    Description: The only address range allowed to SSH in (the UI is reached through an SSH tunnel), e.g. 203.0.113.7/32
+  SshPublicKey:
+    Type: String
+    Description: Public key used by deploy/push.sh to copy the app onto the instance
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+  ImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  InstanceType:
+    Type: String
+    Default: t3.small
+
+Resources:
+  KeyPair:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: swarm-lab
+      PublicKeyMaterial: !Ref SshPublicKey
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Swarm Lab SSH from one address only
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref AllowedCidr
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyPair
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds: [!Ref SecurityGroup]
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: {VolumeSize: 10, VolumeType: gp3, Encrypted: true}
+      Tags:
+        - {Key: Name, Value: swarm-lab}
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y python3.12 python3.12-pip
+          useradd --system --create-home --home-dir /opt/swarm-lab swarm
+          mkdir -p /opt/swarm-lab/app /opt/swarm-lab/data
+          chown -R swarm:swarm /opt/swarm-lab
+
+          cat > /etc/systemd/system/swarm-lab.service <<'EOF'
+          [Unit]
+          Description=Swarm Lab UI
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          User=swarm
+          WorkingDirectory=/opt/swarm-lab/app
+          Environment=SWARM_LAB_DB=/opt/swarm-lab/data/results.db
+          # Optional API keys, one KEY=value per line, root-readable only.
+          EnvironmentFile=-/etc/swarm-lab.env
+          ExecStart=/opt/swarm-lab/.venv/bin/streamlit run app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+          Restart=always
+          RestartSec=5
+
+          [Install]
+          WantedBy=multi-user.target
+          EOF
+          systemctl daemon-reload
+          systemctl enable swarm-lab
+
+Outputs:
+  PublicIp:
+    Value: !GetAtt Instance.PublicIp
+  InstanceId:
+    Value: !Ref Instance

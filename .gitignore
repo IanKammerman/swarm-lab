@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.backup/
+
+*.db
+*.log
+
+benchmarks/data/
+benchmarks/cache/
+benchmarks/vendor/
+benchmarks/optbench-runs/
+questions/questions_benchmark_*.jsonl

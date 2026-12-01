@@ -1,0 +1,9 @@
+pyarrow>=20
+numpy>=2
+scipy>=1.15
+tiktoken==0.14.0
+nltk==3.10.4
+tenacity==9.2.1
+tqdm==4.70.1
+PyYAML==6.0.3
+wonderwords==3.0.1

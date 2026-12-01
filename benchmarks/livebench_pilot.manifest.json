@@ -1,0 +1,84 @@
+{
+  "benchmark": "livebench",
+  "study_split": "pilot",
+  "options": {
+    "download": false,
+    "benchmarks": [
+      "longbench",
+      "musique",
+      "livebench"
+    ],
+    "count": 30,
+    "seed": 42,
+    "chunk_words": 1500,
+    "max_input_bytes": 100000,
+    "ruler_lengths": [
+      4096,
+      16384,
+      32768
+    ],
+    "livebench_release": "2024-11-25"
+  },
+  "source_revisions": {
+    "longbench": {
+      "repo": "THUDM/LongBench",
+      "commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e"
+    },
+    "musique": {
+      "repo": "StonyBrookNLP/musique",
+      "commit": "922ac98f19a201998dbdae6d7f2887a5258dbdeb"
+    },
+    "ruler": {
+      "repo": "NVIDIA/RULER",
+      "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+    },
+    "livebench": {
+      "repo": "LiveBench/LiveBench",
+      "commit": "1d1006a0d10ece52c2e706f8a208a659b5bbb96f"
+    }
+  },
+  "raw_sha256": {
+    "musique-ans-dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "livebench-reasoning.parquet": "4204bb94c812690ef8ba5f4c1f10b5b1082ca0b7bc532166834f798aa56e2a3c",
+    "longbench-v2.json": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2"
+  },
+  "question_sha256": "14d0886b3411a60680918ba8bd85312eb86a51894d6e907cae19777ca0fee326",
+  "ids": [
+    "livebench-34efb95856af4045015f9d8f46390d1ca13ae96c4aa4098a62da4b4d4cda2049",
+    "livebench-d19e22a567cbe9806dce04d60ec6506c4e823bb8b24f014ac428a012cf02647d",
+    "livebench-709c3cb6f68c39f7fac17d28cbfef62a41eb2ab52cb44d2b35c402395d0126c4",
+    "livebench-e0df6bab9a48ea72072778dc1f8a804810438529347c88b5028b15045b20a203",
+    "livebench-3cba9b1cc31983abc6df354e887775b23962c63c79352faac086b1ec3bb10786",
+    "livebench-56ecba920668f36eb6a07e04c7e8478344029034ff2b1034be54c3934e083329",
+    "livebench-a07f06973712c26654d728911aaef7046af825e1d449c731aa7af32a94d9cbd1",
+    "livebench-5deed7101d85fa0bf4c4b81d62caae013591564e15f830a617ed2832b2bd11f2",
+    "livebench-20d48b97e524cd64f82b0e4fb3c597a37bae1d9357e9b2c93aad96b4c70e098e",
+    "livebench-e8611ce738371fd1511c383176633a79942e685cf52cdf8a89b0daa138d28463",
+    "livebench-3816c741d321f3da4ef83e083961932688dd0728e99c6cc335a06210ad1ea1d1",
+    "livebench-95af6ecc707197ef62b26adf0f0b5eb0ac8a4335b304bc0b77b87feffc1b5fc3",
+    "livebench-bcb1f6fe1bb7acd221fff096a8c7158773496ea55c73c5cfd735bd0a8bacc6f1",
+    "livebench-d0c6606fd678d46f3c85f90f8f0fffb2ae42f6be32519be28b174edfd39cc328",
+    "livebench-c24b803db62ad2d9d955c80d77e58682273b4ac70c9694af759ac319c0985dc2",
+    "livebench-fd87ac63ae2222cc816095cc4f9cbecbdeb65eae64c9e92cccbae3514c7c7354",
+    "livebench-5562c71e7b85254ac414378bbef6b77f2e7c35380c848f3c0a15d6697f8b3e28",
+    "livebench-51c63d38da594f139bba62f7fc0391fe5bfff81b15282260dba35e281d22ec38",
+    "livebench-6882b248e31a65f287a7a2ab617b31ebfed771511e730697ceb43f0b5a3dd067",
+    "livebench-949c26c188288bf6bf4bbadfa31155caea0b68c9184e5a20307460e0232b5449",
+    "livebench-f615242a775befba0edf3bed427a71ec3fcf68313cb17992cedcdd58c2f78d37",
+    "livebench-1836f6b0486252c504e3eb25ca060651488abc7952bb9cab58f8ce7c4fe2c5a2",
+    "livebench-5fa39fa60e115287230eee6ee3e25dad52f3bc326ef122758248a33ffd482b8a",
+    "livebench-fe37c4db2b25d85eb28bc39dc6c978c002216c9e26227d7a9389abad0dd230f0",
+    "livebench-115ee3f4cecb92009f145dd6ec96e9d05ce0b255f8a8a4d8bb686253be96aafc",
+    "livebench-41efe3791453a6fd4706e5962ad1c931c9ccf8dffafcadf52e0b3b75c3ba5e7c",
+    "livebench-db55a7cc2ceaa32778ecbb91aecaca4b905b0de218f9a2080a2b3548bbf507b0",
+    "livebench-4c6e9d7cd2f5506ef5d07f1545dad8d1ca31bfd74ad3ca3e1a6d34accac62db2",
+    "livebench-2bedd0fab658e0cd36dab3201be4488e3e0cc35b2a8481636fdf1880ef738aa1",
+    "livebench-d977e70d05f737b3df36dbe997420820c43a0c43cfb0ff32290d45667b53987d"
+  ],
+  "families": {
+    "livebench/spatial": 10,
+    "livebench/web_of_lies_v2": 10,
+    "livebench/zebra_puzzle": 10
+  },
+  "protocol": "Swarm Lab adaptation; not an official leaderboard submission"
+}

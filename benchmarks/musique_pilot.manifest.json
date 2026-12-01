@@ -1,0 +1,86 @@
+{
+  "benchmark": "musique",
+  "study_split": "pilot",
+  "options": {
+    "download": false,
+    "benchmarks": [
+      "longbench",
+      "musique",
+      "livebench"
+    ],
+    "count": 30,
+    "seed": 42,
+    "chunk_words": 1500,
+    "max_input_bytes": 100000,
+    "ruler_lengths": [
+      4096,
+      16384,
+      32768
+    ],
+    "livebench_release": "2024-11-25"
+  },
+  "source_revisions": {
+    "longbench": {
+      "repo": "THUDM/LongBench",
+      "commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e"
+    },
+    "musique": {
+      "repo": "StonyBrookNLP/musique",
+      "commit": "922ac98f19a201998dbdae6d7f2887a5258dbdeb"
+    },
+    "ruler": {
+      "repo": "NVIDIA/RULER",
+      "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+    },
+    "livebench": {
+      "repo": "LiveBench/LiveBench",
+      "commit": "1d1006a0d10ece52c2e706f8a208a659b5bbb96f"
+    }
+  },
+  "raw_sha256": {
+    "musique-ans-dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "livebench-reasoning.parquet": "4204bb94c812690ef8ba5f4c1f10b5b1082ca0b7bc532166834f798aa56e2a3c",
+    "longbench-v2.json": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2"
+  },
+  "question_sha256": "cfd7895df0e587ff5d340e7fff31415c6bce07fac62af3e9812d7e6b14c973a8",
+  "ids": [
+    "musique-2hop__623501_297043",
+    "musique-3hop1__558449_503371_21711",
+    "musique-4hop1__668178_765799_282674_759393",
+    "musique-2hop__628752_538661",
+    "musique-3hop2__304722_297619_63959",
+    "musique-4hop1__83058_53706_795904_580996",
+    "musique-2hop__642686_7292",
+    "musique-3hop1__672543_503371_21711",
+    "musique-4hop1__625463_229349_66759_54221",
+    "musique-2hop__557496_57594",
+    "musique-3hop1__139773_88110_21193",
+    "musique-4hop3__474028_88460_30152_20999",
+    "musique-2hop__825727_584042",
+    "musique-3hop1__107195_160713_77246",
+    "musique-4hop1__152562_5274_458768_33637",
+    "musique-2hop__252521_80650",
+    "musique-3hop1__140994_2053_5289",
+    "musique-4hop1__46196_497223_15840_36014",
+    "musique-2hop__657913_88628",
+    "musique-3hop1__857_846_7874",
+    "musique-4hop3__827497_354093_254885_76356",
+    "musique-2hop__476927_31270",
+    "musique-3hop1__376309_160713_77246",
+    "musique-4hop3__860588_88460_30152_20999",
+    "musique-2hop__56851_343058",
+    "musique-3hop1__136129_87694_124169",
+    "musique-4hop3__152056_698586_91248_54362",
+    "musique-2hop__80070_89752",
+    "musique-3hop2__19639_90098_10557",
+    "musique-4hop3__373866_5189_38229_86687"
+  ],
+  "families": {
+    "musique/2hop": 10,
+    "musique/3hop1": 8,
+    "musique/4hop1": 5,
+    "musique/3hop2": 2,
+    "musique/4hop3": 5
+  },
+  "protocol": "Swarm Lab adaptation; not an official leaderboard submission"
+}

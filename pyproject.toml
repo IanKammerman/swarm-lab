@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarm-lab"
+version = "0.1.0"
+description = "When does a swarm of LLM agents beat a single agent, and at what cost?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[project.scripts]
+swarm-lab = "swarm_lab.cli:main"
+
+[tool.setuptools]
+packages = ["swarm_lab", "swarm_lab.ui"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.dynamic.optional-dependencies]
+benchmarks = { file = ["requirements-benchmarks.txt"] }
+dev = { file = ["requirements-dev.txt"] }
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["benchmarks/vendor", "benchmarks/data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+# Long prompt and data strings read better unwrapped.
+ignore = ["E501", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"swarm_lab/__init__.py" = ["F401"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

@@ -1,0 +1,22 @@
+{
+  "repo": "replit/optimization-bench",
+  "tag": "optimbench-v1.0.0",
+  "commit": "c119e10b36b824a244ee01aa879b99ebfccf5bc8",
+  "archive_sha256": "cda71df7ab986c6f14942c43b1dcbcbb8757377fde7786ca3ebeba16190107fb",
+  "tasks": [
+    "black-project-format",
+    "bzip2-codec",
+    "git-history-change-summary",
+    "goldmark-gfm-html",
+    "jq-strip-openapi-descriptions",
+    "numpy-quantile",
+    "ruff-project-lint",
+    "serde-json-production-crate-index-ingestion",
+    "sqlfluff-project-lint",
+    "sqlfmt-cli",
+    "sqlglot-mozilla-transpile",
+    "sqlite-distinct-plant-facets",
+    "terser-minify",
+    "xz-lzma2-compress"
+  ]
+}

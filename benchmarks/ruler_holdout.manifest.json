@@ -1,0 +1,88 @@
+{
+  "benchmark": "ruler",
+  "study_split": "holdout",
+  "options": {
+    "download": false,
+    "benchmarks": [
+      "ruler"
+    ],
+    "count": 30,
+    "seed": 42,
+    "chunk_words": 1500,
+    "max_input_bytes": 100000,
+    "ruler_lengths": [
+      4096,
+      16384,
+      32768
+    ],
+    "livebench_release": "2024-11-25"
+  },
+  "source_revisions": {
+    "longbench": {
+      "repo": "THUDM/LongBench",
+      "commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e"
+    },
+    "musique": {
+      "repo": "StonyBrookNLP/musique",
+      "commit": "922ac98f19a201998dbdae6d7f2887a5258dbdeb"
+    },
+    "ruler": {
+      "repo": "NVIDIA/RULER",
+      "commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a"
+    },
+    "livebench": {
+      "repo": "LiveBench/LiveBench",
+      "commit": "1d1006a0d10ece52c2e706f8a208a659b5bbb96f"
+    }
+  },
+  "raw_sha256": {
+    "musique-ans-dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "livebench-reasoning.parquet": "4204bb94c812690ef8ba5f4c1f10b5b1082ca0b7bc532166834f798aa56e2a3c",
+    "longbench-v2.json": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2"
+  },
+  "question_sha256": "f73c3bc0d722bd2f5896b44173e1b8fc9df5d6124b92d804d76fea59b0eee091",
+  "ids": [
+    "ruler-fwe-16384-42-5",
+    "ruler-fwe-32768-42-5",
+    "ruler-fwe-4096-42-2",
+    "ruler-vt-16384-42-4",
+    "ruler-vt-32768-42-1",
+    "ruler-vt-4096-42-2",
+    "ruler-cwe-16384-42-5",
+    "ruler-cwe-32768-42-3",
+    "ruler-cwe-4096-42-0",
+    "ruler-fwe-16384-42-1",
+    "ruler-fwe-32768-42-3",
+    "ruler-fwe-4096-42-1",
+    "ruler-vt-16384-42-2",
+    "ruler-vt-32768-42-4",
+    "ruler-vt-4096-42-4",
+    "ruler-cwe-16384-42-3",
+    "ruler-cwe-32768-42-0",
+    "ruler-cwe-4096-42-5",
+    "ruler-fwe-16384-42-4",
+    "ruler-fwe-32768-42-0",
+    "ruler-fwe-4096-42-5",
+    "ruler-vt-16384-42-6",
+    "ruler-vt-32768-42-2",
+    "ruler-vt-4096-42-3",
+    "ruler-cwe-16384-42-6",
+    "ruler-cwe-32768-42-5",
+    "ruler-cwe-4096-42-2",
+    "ruler-fwe-16384-42-2",
+    "ruler-fwe-32768-42-1",
+    "ruler-fwe-4096-42-4"
+  ],
+  "families": {
+    "ruler/fwe/16384": 4,
+    "ruler/fwe/32768": 4,
+    "ruler/fwe/4096": 4,
+    "ruler/vt/16384": 3,
+    "ruler/vt/32768": 3,
+    "ruler/vt/4096": 3,
+    "ruler/cwe/16384": 3,
+    "ruler/cwe/32768": 3,
+    "ruler/cwe/4096": 3
+  },
+  "protocol": "Swarm Lab adaptation; not an official leaderboard submission"
+}
